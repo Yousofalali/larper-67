@@ -176,12 +176,12 @@ export const PHASE_GATES: Record<Phase, PhaseGate> = {
   },
   phase3_arena: {
     enabled: false,
-    gate: "V-only decision: MiCA CASP authorization or EU geofence required before any financial arena",
+    gate: "MiCA CASP authorization or EU geofence required before any financial arena",
   },
   phase4_swarm: { enabled: true, gate: "testnet demo swarm only; reputation-gated hiring" },
   phase5_physical: {
     enabled: true,
-    gate: "simulated dispatch adapter only; real STEADYWRK ops dispatch = V go",
+    gate: "simulated dispatch adapter only; real-world dispatch is not enabled",
   },
 };
 
