@@ -1,0 +1,136 @@
+name: native
+
+# Builds the Tauri v2 desktop shell (apps/native) around the web console
+# (apps/web). Manual dispatch for ad-hoc builds; tag push for releases.
+# Unsigned artifacts — see docs/lane-notes/lane-c-console.md for what that
+# means for distribution. Desktop matrix is the supported surface; Android
+# is experimental (continue-on-error) per the lane brief.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+env:
+  PNPM_VERSION: "10.33.3"
+  NODE_VERSION: "22"
+
+jobs:
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.platform }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: install Linux dependencies (ubuntu only)
+        if: matrix.platform == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri -> target"
+
+      - name: install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: build web console (frontendDist for the native shell)
+        run: pnpm -C apps/web build
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/native
+          tagName: larper67-native-v__VERSION__
+          releaseName: "larper67 native v__VERSION__"
+          releaseBody: |
+            Unsigned build — TESTNET (Base Sepolia) console, no real value.
+            See docs/lane-notes/lane-c-console.md for build provenance.
+          releaseDraft: true
+          prerelease: false
+
+  build-android:
+    # Experimental: Android via `tauri android build` is not the supported
+    # release surface yet (no signing secrets, no NDK pin verified in prod).
+    # Failures here must never block the desktop release.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    env:
+      NDK_VERSION: "27.0.12077973"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v4
+
+      - name: install Android NDK
+        run: sdkmanager --install "ndk;${{ env.NDK_VERSION }}"
+
+      - name: install Rust stable (Android targets)
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/native/src-tauri -> target"
+
+      - name: install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: build web console
+        run: pnpm -C apps/web build
+
+      - name: tauri android init
+        working-directory: apps/native
+        env:
+          NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/${{ env.NDK_VERSION }}
+        run: pnpm exec tauri android init
+
+      - name: tauri android build (unsigned debug APK, experimental)
+        working-directory: apps/native
+        env:
+          NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/${{ env.NDK_VERSION }}
+        run: pnpm exec tauri android build --apk --debug
+
+      - name: upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: larper67-android-apk-unsigned
+          path: apps/native/src-tauri/gen/android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: warn

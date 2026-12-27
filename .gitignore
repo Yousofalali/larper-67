@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+*.env
+.env.*
+coverage/
+.turbo/
+worker-configuration.d.ts
+*.local
+.DS_Store
+target/
+apps/native/src-tauri/gen/
+packages/contracts/out/
+packages/contracts/cache/
+packages/contracts/broadcast/**/dry-run/

@@ -1,0 +1,93 @@
+/**
+ * larper67 console — design tokens (single source of visual truth).
+ * No magic values in components: every color, space, radius, font-size,
+ * shadow, and duration used anywhere in src/ must resolve to one of these.
+ * Dark machine-terminal aesthetic — dense, disciplined, testnet-honest.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- surfaces (layered dark, near-black base) ---------------------- */
+  --color-bg-0: #08090b; /* page */
+  --color-bg-1: #0e1013; /* sidebar / topbar */
+  --color-bg-2: #14171b; /* cards */
+  --color-bg-3: #1b1f24; /* card hover / inset */
+  --color-bg-4: #23282e; /* input fields */
+  --color-border: #262b31;
+  --color-border-strong: #363d45;
+
+  /* ---- text ------------------------------------------------------------ */
+  --color-text-primary: #e8ecef;
+  --color-text-secondary: #9aa4ad;
+  --color-text-tertiary: #656e77;
+  --color-text-disabled: #454b52;
+
+  /* ---- accent: signal amber (machine-native, not neon-cringe) --------- */
+  --color-accent: #f0a83c;
+  --color-accent-strong: #ffbf5c;
+  --color-accent-dim: #4d3a1c;
+  --color-accent-text: #1a1300;
+
+  /* ---- semantic status --------------------------------------------------- */
+  --color-status-settled: #4fd17c;
+  --color-status-settled-dim: #16321f;
+  --color-status-pending: #e8c250;
+  --color-status-pending-dim: #35300f;
+  --color-status-failed: #f0655a;
+  --color-status-failed-dim: #351515;
+  --color-status-verified: #5fb0e8;
+  --color-status-verified-dim: #132a35;
+
+  /* ---- testnet honesty badge -------------------------------------------- */
+  --color-testnet-bg: #35300f;
+  --color-testnet-text: #e8c250;
+  --color-testnet-border: #5c4f18;
+
+  /* ---- typography --------------------------------------------------------- */
+  --font-ui: -apple-system, "Segoe UI", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* ---- spacing (4px base scale) ------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---- radius -------------------------------------------------------------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-full: 999px;
+
+  /* ---- shadow ---------------------------------------------------------------- */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--color-border);
+  --shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-focus: 0 0 0 2px var(--color-bg-0), 0 0 0 4px var(--color-accent);
+
+  /* ---- motion ------------------------------------------------------------------ */
+  --duration-fast: 100ms;
+  --duration-base: 180ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- layout -------------------------------------------------------------------- */
+  --sidebar-width: 220px;
+  --topbar-height: 52px;
+  --content-max-width: 1180px;
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "larper67-gateway",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-07-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    // Replace the placeholder with your own D1 database id before deploying.
+    {
+      "binding": "DB",
+      "database_name": "larper67-ledger",
+      "database_id": "<your-d1-database-id>",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "larper67-proofs"
+    }
+  ],
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/healthz"]
+  },
+  "vars": {
+    "PAYMENT_NETWORK": "eip155:84532",
+    "FACILITATOR_URL": "https://x402.org/facilitator",
+    "USDC_ADDRESS": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "PAY_TO_ADDRESS": "0x58912c0a3C9CC86990E326654506D3Db279B12Dc",
+    "ERC8004_IDENTITY": "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+    "ERC8004_REPUTATION": "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+    "ADMIN_ADDRESSES": "0x2b6EDf7Da9216e187A332eD9aDCC6D808AA8a36d,0x58912c0a3C9CC86990E326654506D3Db279B12Dc"
+  }
+}
