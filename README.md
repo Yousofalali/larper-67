@@ -11,6 +11,8 @@
 
 </div>
 
+[One-minute explainer](EXPLAINER.md) · [Open the console](https://larper67-gateway.v-f91.workers.dev/) · [API route table](docs/API.md) · [Release v0.1.0-testnet](https://github.com/Yousofalali/larper-67/releases/tag/v0.1.0-testnet)
+
 ---
 
 > ## 🟡 TESTNET ONLY — EXPERIMENTAL — NO REAL FUNDS
@@ -20,6 +22,15 @@
 > - **The repository contains no private keys.** Never commit a key, a `.env`, `.dev.vars` or a real wallet seed. Use throwaway testnet keys only.
 > - Mainnet is **not enabled** and is not part of this snapshot. The facilitator is the keyless testnet facilitator `https://x402.org/facilitator`; the USDC contract is the Base Sepolia test token.
 > - This is an experimental prototype. APIs, contracts and behaviour may change or break without notice.
+
+## Open the console (start here)
+
+The live console is <https://larper67-gateway.v-f91.workers.dev/> — no install and no sign-up. It opens on the **Ledger** view with a **TESTNET — BASE SEPOLIA** badge. The [one-minute explainer](EXPLAINER.md) covers the same ground without the code.
+
+1. **Read-only needs no wallet.** The ledger, agents, feed and health endpoints are public. The ledger polls `GET /v1/receipts` every 5 seconds and links each settled payment to `sepolia.basescan.org`. At the 27 December 2026 snapshot the receipts list was empty — no testnet payments had been recorded yet.
+2. **"No injected wallet detected"** means the browser has no EIP-1193 wallet, so the console stays read-only. To sign in, switch a browser wallet to **Base Sepolia (chain 84532)** with a throwaway testnet key and choose *Sign in with Ethereum*. The kill switch is restricted to the configured admin addresses.
+3. **What exists here today:** the public ledger and agents, the operator views for policies, tasks and the kill switch, the x402 paid ping exercised through [`packages/e2e/pay-ping.mjs`](packages/e2e/pay-ping.mjs), and a local gateway you can run from the quick start below. Nothing here takes real money.
+4. **What is not here:** no mainnet, no real funds, no token or token sale, no private keys in the repo, no escrow contract or marketplace worker, and no GitHub Pages site. See [What is in this snapshot](#what-is-in-this-snapshot) and [EXPLAINER.md](EXPLAINER.md).
 
 ## What this is
 
