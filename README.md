@@ -141,6 +141,5 @@ with or endorsed by them. "LARPER 67" is an experimental internal project name a
 - Live testnet console: <https://larper67-gateway.v-f91.workers.dev/>
 - Live testnet gateway health: <https://larper67-gateway.v-f91.workers.dev/healthz>
 - Base Sepolia explorer: <https://sepolia.basescan.org/>
-- [SteadyWrk Network Registry](https://github.com/Yousofalali/network-registry)
 - [SteadyWrk](https://steadywrk.app)
 - [API route table](docs/API.md) · [Bindings & env](docs/ENV.md) · [Decisions](DECISIONS.md)
